@@ -22,4 +22,4 @@ Die Liste läuft beim Hören mit.
 
 Der Inhalt wird **gebaut, nicht von Hand geändert**: Wortliste, Aufnahmen und Bauanleitung liegen im privaten Repo
 `fragen-allgemein`, Ordner `latein/` (`spuren.sh`, `seite.py`, `app.py`). Bei jeder Änderung dort `VERSION` in `app.py`
-hochzählen, neu bauen und den Ordner hierher kopieren.
+um eins hochzählen (2.1 → 2.2 → 2.3), neu bauen und den Ordner hierher kopieren.
