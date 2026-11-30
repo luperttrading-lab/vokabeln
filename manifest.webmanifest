@@ -1,7 +1,7 @@
 {
   "name": "Latein-Vokabeln hören",
   "short_name": "Vokabeln",
-  "description": "Lateinische Vokabeln zum Anhören, Lektion 18.",
+  "description": "Lateinische Vokabeln zum Anhören, Lektion für Lektion.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
