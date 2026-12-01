@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-const APP_VERSION = '2.2';          // bei JEDER Änderung hochzählen (app.py, VERSION)
+const APP_VERSION = '2.3';          // bei JEDER Änderung hochzählen (app.py, VERSION)
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -244,10 +244,13 @@ function takt() {   // die Denkpause läuft immer in Echtzeit, auch bei Tempo 1,
 function abstandHalten(a, t) {   // Stille zwischen zwei Vokabeln in Echtzeit auf `abstand` Sekunden bringen, egal welches Tempo
   const i = welches(t), w = z().w;   // [Beginn, Beginn Deutsch, Ende des Gesprochenen]; nur innerhalb eines Abschnitts
   if (i < 0 || i + 1 >= w.length || W[i + 1].ai !== W[i].ai || t < w[i][2] || t >= w[i + 1][0]) { luecke = null; return }
-  const jetzt = performance.now();
-  if (!luecke || luecke.i !== i) luecke = {i, seit: jetzt};
-  if (jetzt - luecke.seit >= abstand * 1000) { luecke = {i, seit: Infinity}; a.currentTime = w[i + 1][0] }   // lang genug: weiter
-  else if (t > w[i + 1][0] - 0.15) a.currentTime = w[i][2] + 0.05;   // Stille zu kurz: in der Stille zurückspringen
+  const jetzt = performance.now(), frei = w[i][2], naechst = w[i + 1][0];
+  if (!luecke || luecke.i !== i) luecke = {i, seit: jetzt, fertig: false};
+  if (luecke.fertig) return;
+  // Sprungziele immer mit Abstand zum Gesprochenen: Bis 2.2 sprang die Seite auf 0,05 s hinter das Wortende zurück; das
+  // iPhone landet beim Springen nicht ganz genau, und der Nutzer hörte „ein Stück Wort am Schluss doppelt“ (01.12.).
+  if (jetzt - luecke.seit >= abstand * 1000) { luecke.fertig = true; if (naechst - t > 0.12) a.currentTime = naechst - 0.12 }   // lang genug: weiter
+  else if (t > naechst - 0.3) a.currentTime = (frei + naechst) / 2;   // Stille zu kurz: zurück in die Mitte der Stille
 }
 function setzeTempo() {
   TON.forEach(a => a.defaultPlaybackRate = tempo / 10); ton().playbackRate = tempo / 10;
